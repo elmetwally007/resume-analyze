@@ -1,0 +1,23 @@
+[project]
+name = "resume-analyzer"
+version = "2.2.0"
+description = "Offline desktop app: check resume fit for a job, get design tips, and auto-create a tailored resume."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.8,<7", "pdfplumber>=0.11", "python-docx>=1.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6.10"]
+
+[project.gui-scripts]
+resume-analyzer = "resume_analyzer.app:main"
+
+[tool.setuptools.packages.find]
+include = ["resume_analyzer*"]
+
+[tool.setuptools.package-data]
+resume_analyzer = ["data/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
